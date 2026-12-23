@@ -1,6 +1,6 @@
 # 《又來了！我的志願》iOS／Android 上架與商店內購串接指南
 
-本專案使用 **Capacitor 8（8.7.2）** 封裝根目錄的單一原始碼網頁（`index.html`、`mobile-app.css`、`whati-native.js`、`profiles-wishlist.js`），同時支援：
+本專案使用 **Capacitor 8（8.7.2）**，由 `mobile/scripts/sync-web.mjs` 將根目錄的共用核心 `index.html` 與 App 專用程式碼 `mobile/app-src/`（`mobile-app.css`、`whati-native.js`、`profiles-wishlist.js`）組裝至 `mobile/www/`，將公開基本網頁版與進階行動 App 版乾淨分離：
 - 網頁版（GitHub Pages）：https://tom77777tw-dotcom.github.io/WhatI/
 - Android 版（`mobile/android/`，套件 ID：`com.tomchen.whati`，`minSdk 24`，`targetSdk 36`）
 - iOS 版（`mobile/ios/`，Bundle ID：`com.tomchen.whati`，繁體中文 `zh-Hant`）
