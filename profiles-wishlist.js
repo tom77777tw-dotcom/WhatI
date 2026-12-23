@@ -3,6 +3,14 @@
   'use strict';
 
   const WHATI_STORE_KEY = 'whati_v2_store';
+  const DEFAULT_PROFILE_NAME = '大寶';
+  const LEGACY_DEFAULT_NAME = '小小探險家';
+  function normalizeDefaultName(raw, migrateLegacy) {
+    const trimmed = String(raw || '').trim().slice(0, 20);
+    if (!trimmed) return DEFAULT_PROFILE_NAME;
+    if (migrateLegacy && trimmed === LEGACY_DEFAULT_NAME) return DEFAULT_PROFILE_NAME;
+    return trimmed;
+  }
   const AVATARS = ['🦊', '🐼', '🐰', '🦁', '🐱', '🐶', '🦉', '🦖', '🚀', '🎨', '⚽', '🎵'];
   const GRADES = [
     '國小三年級',
@@ -53,7 +61,7 @@
   function baseDefaultState() {
     if (typeof window.defaultState === 'function') return window.defaultState();
     return {
-      name: '小小探險家',
+      name: DEFAULT_PROFILE_NAME,
       avatar: '🧭',
       xp: 0,
       worlds: [],
@@ -83,7 +91,7 @@
 
   function createProfileObject({ name, grade, groupTag, avatar, legacyState }) {
     const st = legacyState ? { ...baseDefaultState(), ...legacyState } : baseDefaultState();
-    const cleanName = String(name || st.name || '小小探險家').trim().slice(0, 20) || '小小探險家';
+    const cleanName = normalizeDefaultName(name || st.name, false);
     const cleanAvatar = avatar || (AVATARS.includes(st.avatar) ? st.avatar : '🦊');
     st.name = cleanName;
     st.avatar = cleanAvatar;
@@ -116,7 +124,12 @@
   function normalizeProfile(p) {
     if (!p || typeof p !== 'object') return null;
     const st = { ...baseDefaultState(), ...(p.state || {}) };
+    const cleanName = normalizeDefaultName(p.name || st.name, true);
+    st.name = cleanName;
     const wl = { ...defaultWishlist(), ...(p.wishlist || {}) };
+    if (wl.title === `${LEGACY_DEFAULT_NAME}的未來志願表`) {
+      wl.title = `${DEFAULT_PROFILE_NAME}的未來志願表`;
+    }
     wl.dreamJobs = Array.isArray(wl.dreamJobs)
       ? wl.dreamJobs
           .filter((x) => x && typeof x.id === 'number' && x.id >= 0 && x.id < (typeof jobs3 !== 'undefined' ? jobs3.length : 132))
@@ -128,7 +141,7 @@
     const snaps = Array.isArray(p.snapshots) ? p.snapshots.filter((x) => x && typeof x === 'object' && x.id) : [];
     return {
       id: String(p.id || uid('p')),
-      name: String(p.name || st.name || '小小探險家').trim().slice(0, 20) || '小小探險家',
+      name: cleanName,
       grade: String(p.grade || '國小五年級'),
       groupTag: String(p.groupTag || '').trim().slice(0, 20),
       avatar: String(p.avatar || '🦊'),
@@ -142,7 +155,7 @@
 
   function makeFreshStore(legacyState) {
     const p = createProfileObject({
-      name: legacyState && legacyState.name ? legacyState.name : '小小探險家',
+      name: normalizeDefaultName(legacyState && legacyState.name, true),
       grade: '國小五年級',
       groupTag: '',
       avatar: '🦊',
