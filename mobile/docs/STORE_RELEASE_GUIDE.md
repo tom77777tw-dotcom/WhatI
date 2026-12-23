@@ -6,7 +6,7 @@
 - **隱私權政策（HTTPS）**：https://tom77777tw-dotcom.github.io/WhatI/privacy.html
 - **使用條款（HTTPS）**：https://tom77777tw-dotcom.github.io/WhatI/terms.html
 - **支援與聯絡（HTTPS）**：https://tom77777tw-dotcom.github.io/WhatI/support.html
-- **Android 版**：`mobile/android/`（套件 ID：`com.tomchen.whati`，`minSdk 24`，`targetSdk 36`，`versionCode 4`，`versionName "1.0.0"`）
+- **Android 版**：`mobile/android/`（套件 ID：`com.tomchen.whati`，`minSdk 24`，`targetSdk 36`，`versionCode 5`，`versionName "1.0.0"`）
 - **iOS 版**：`mobile/ios/`（Bundle ID：`com.tomchen.whati`，`zh-Hant`，`MARKETING_VERSION 1.0.0`，`ITSAppUsesNonExemptEncryption = false`，已註冊 `PrivacyInfo.xcprivacy`）
 
 ---

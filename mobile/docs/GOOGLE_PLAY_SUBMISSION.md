@@ -5,7 +5,7 @@
 - **套件名稱（Application ID，上架後無法更改）**：`com.tomchen.whati`
 - **開發者署名**：`Tom Chen`
 - **官方聯繫／客服信箱**：`tom77777tw@gmail.com`
-- **版本**：`1.0.0`（`versionCode 4`，免費完整體驗版，無廣告、無追蹤、無付費結帳）
+- **版本**：`1.0.0`（`versionCode 5`，免費完整體驗版，無廣告、無追蹤、無付費結帳）
 - **支援系統**：Android 7.0 以上（`minSdk 24`、`targetSdk 36`）
 
 ---
