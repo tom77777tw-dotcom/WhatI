@@ -1,0 +1,13 @@
+mobile/node_modules/
+mobile/www/
+mobile/android/app/src/main/assets/public/
+mobile/android/app/build/
+mobile/android/build/
+mobile/android/.gradle/
+mobile/android/local.properties
+mobile/ios/App/App/public/
+mobile/ios/App/Pods/
+mobile/ios/App/build/
+*.apk
+*.aab
+.DS_Store

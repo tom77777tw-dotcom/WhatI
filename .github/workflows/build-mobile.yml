@@ -1,0 +1,59 @@
+name: Build Mobile Preview (Android & iOS)
+
+on:
+  workflow_dispatch:
+
+jobs:
+  android-debug:
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: mobile
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+          cache-dependency-path: mobile/package.json
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: 21
+      - name: Install dependencies & sync Capacitor
+        run: |
+          npm install
+          npm run cap:sync
+      - name: Build Android Debug APK
+        working-directory: mobile/android
+        run: ./gradlew assembleDebug
+      - name: Upload Preview APK
+        uses: actions/upload-artifact@v4
+        with:
+          name: whati-android-preview-apk
+          path: mobile/android/app/build/outputs/apk/debug/app-debug.apk
+
+  ios-simulator-check:
+    runs-on: macos-latest
+    defaults:
+      run:
+        working-directory: mobile
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+          cache-dependency-path: mobile/package.json
+      - name: Install dependencies & sync Capacitor
+        run: |
+          npm install
+          npm run cap:sync
+      - name: Build iOS Simulator (unsigned check)
+        working-directory: mobile/ios/App
+        run: |
+          if [ -f "App.xcworkspace/contents.xcworkspacedata" ]; then
+            xcodebuild -workspace App.xcworkspace -scheme App -configuration Debug -sdk iphonesimulator CODE_SIGNING_ALLOWED=NO build
+          else
+            xcodebuild -project App.xcodeproj -scheme App -configuration Debug -sdk iphonesimulator CODE_SIGNING_ALLOWED=NO build
+          fi

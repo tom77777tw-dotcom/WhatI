@@ -1,0 +1,125 @@
+{
+  "identifier" : "A1B2C3D4-E5F6-4789-90AB-CDEF12345678",
+  "nonRenewingSubscriptions" : [
+
+  ],
+  "products" : [
+    {
+      "displayPrice" : "1290",
+      "familyShareable" : true,
+      "internalID" : "whati_family_lifetime",
+      "localizations" : [
+        {
+          "description" : "一次付費永久解鎖最多 5 位孩子檔案、6 個夢想職業、不限份數志願表與無浮水印 PNG／A4 報告匯出。",
+          "displayName" : "家庭成長版（永久買斷）",
+          "locale" : "zh_Hant"
+        }
+      ],
+      "productID" : "com.tomchen.whati.family.lifetime",
+      "referenceName" : "Family Lifetime",
+      "type" : "NonConsumable"
+    }
+  ],
+  "settings" : {
+    "_failTransactionsEnabled" : false,
+    "_locale" : "zh_TW",
+    "_storefront" : "TWN",
+    "_storeKitErrors" : [
+
+    ]
+  },
+  "subscriptionGroups" : [
+    {
+      "id" : "whati_pro_group",
+      "localizations" : [
+        {
+          "description" : "又來了！我的志願 進階方案",
+          "displayName" : "又來了！我的志願 Pro",
+          "locale" : "zh_Hant"
+        }
+      ],
+      "name" : "WhatI Pro Plans",
+      "subscriptions" : [
+        {
+          "adHocOffers" : [
+
+          ],
+          "codeOffers" : [
+
+          ],
+          "displayPrice" : "90",
+          "familyShareable" : true,
+          "groupNumber" : 1,
+          "internalID" : "whati_family_monthly",
+          "introductoryOffer" : null,
+          "localizations" : [
+            {
+              "description" : "最多 5 位孩子檔案、6 個夢想職業、不限份數志願表與無浮水印匯出（月繳）。",
+              "displayName" : "家庭成長版（月繳）",
+              "locale" : "zh_Hant"
+            }
+          ],
+          "productID" : "com.tomchen.whati.family.monthly",
+          "recurringSubscriptionPeriod" : "P1M",
+          "referenceName" : "Family Monthly",
+          "subscriptionGroupID" : "whati_pro_group",
+          "type" : "RecurringSubscription"
+        },
+        {
+          "adHocOffers" : [
+
+          ],
+          "codeOffers" : [
+
+          ],
+          "displayPrice" : "690",
+          "familyShareable" : true,
+          "groupNumber" : 1,
+          "internalID" : "whati_family_yearly",
+          "introductoryOffer" : null,
+          "localizations" : [
+            {
+              "description" : "最多 5 位孩子檔案、6 個夢想職業、不限份數志願表與無浮水印匯出（年繳推薦方案）。",
+              "displayName" : "家庭成長版（年繳）",
+              "locale" : "zh_Hant"
+            }
+          ],
+          "productID" : "com.tomchen.whati.family.yearly",
+          "recurringSubscriptionPeriod" : "P1Y",
+          "referenceName" : "Family Yearly",
+          "subscriptionGroupID" : "whati_pro_group",
+          "type" : "RecurringSubscription"
+        },
+        {
+          "adHocOffers" : [
+
+          ],
+          "codeOffers" : [
+
+          ],
+          "displayPrice" : "1490",
+          "familyShareable" : false,
+          "groupNumber" : 2,
+          "internalID" : "whati_classroom_yearly",
+          "introductoryOffer" : null,
+          "localizations" : [
+            {
+              "description" : "最多 40 位學生檔案、班級標籤篩選與全班志願總表 CSV 匯出（年繳）。",
+              "displayName" : "班級教師版（年繳）",
+              "locale" : "zh_Hant"
+            }
+          ],
+          "productID" : "com.tomchen.whati.classroom.yearly",
+          "recurringSubscriptionPeriod" : "P1Y",
+          "referenceName" : "Classroom Yearly",
+          "subscriptionGroupID" : "whati_pro_group",
+          "type" : "RecurringSubscription"
+        }
+      ]
+    }
+  ],
+  "version" : {
+    "major" : 3,
+    "minor" : 0
+  }
+}

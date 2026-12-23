@@ -1,0 +1,20 @@
+{
+  "appId": "com.tomchen.whati",
+  "appName": "又來了！我的志願",
+  "webDir": "www",
+  "server": {
+    "androidScheme": "https"
+  },
+  "plugins": {
+    "StatusBar": {
+      "backgroundColor": "#285b37",
+      "style": "DARK"
+    },
+    "SplashScreen": {
+      "launchShowDuration": 1200,
+      "launchAutoHide": true,
+      "backgroundColor": "#fff9e7",
+      "showSpinner": false
+    }
+  }
+}

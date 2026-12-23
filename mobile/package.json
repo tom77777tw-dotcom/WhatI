@@ -1,0 +1,23 @@
+{
+  "name": "whati-mobile",
+  "version": "1.0.0-preview.1",
+  "private": true,
+  "description": "又來了！我的志願｜What I Want to Be (iOS & Android Capacitor 8 Wrapper)",
+  "scripts": {
+    "sync": "node scripts/sync-web.mjs",
+    "cap:sync": "npm run sync && npx cap sync",
+    "android:build": "npm run cap:sync && cd android && ./gradlew assembleDebug"
+  },
+  "dependencies": {
+    "@capacitor/android": "8.7.2",
+    "@capacitor/app": "8.1.3",
+    "@capacitor/browser": "8.0.6",
+    "@capacitor/cli": "8.7.2",
+    "@capacitor/core": "8.7.2",
+    "@capacitor/filesystem": "8.1.7",
+    "@capacitor/ios": "8.7.2",
+    "@capacitor/share": "8.0.4",
+    "@capacitor/splash-screen": "8.0.3",
+    "@capacitor/status-bar": "8.0.5"
+  }
+}
