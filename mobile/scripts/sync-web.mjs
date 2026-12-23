@@ -79,4 +79,10 @@ if (fs.existsSync(illSrc)) {
   fs.cpSync(illSrc, illDst, { recursive: true });
 }
 
-console.log(`Assembled App edition: index.html + ${SHARED_FILES.length} shared + ${APP_ONLY_FILES.length} app-only + illustrations/ -> ${wwwDir}`);
+const assetsSrc = path.join(rootDir, 'assets');
+const assetsDst = path.join(wwwDir, 'assets');
+if (fs.existsSync(assetsSrc)) {
+  fs.cpSync(assetsSrc, assetsDst, { recursive: true });
+}
+
+console.log(`Assembled App edition: index.html + ${SHARED_FILES.length} shared + ${APP_ONLY_FILES.length} app-only + illustrations/ + assets/ -> ${wwwDir}`);

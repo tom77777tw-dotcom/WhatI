@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://tom77777tw-dotcom.github.io/WhatI/sitemap.xml
