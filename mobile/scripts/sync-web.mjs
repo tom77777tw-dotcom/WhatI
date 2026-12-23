@@ -39,6 +39,10 @@ if (!fs.existsSync(indexSrc)) {
 }
 
 let appIndexHtml = fs.readFileSync(indexSrc, 'utf8');
+appIndexHtml = appIndexHtml.replace(/<!-- WHATI_WEB_ANALYTICS_START -->[\s\S]*?<!-- WHATI_WEB_ANALYTICS_END -->/g, '');
+if (appIndexHtml.includes('googletagmanager.com') || appIndexHtml.includes('GTM-MDM93KR4')) {
+  throw new Error('Analytics snippet leaked into App edition index.html');
+}
 for (const [marker, replacement] of EDITION_REPLACEMENTS) {
   if (!appIndexHtml.includes(marker)) {
     throw new Error(`Required App edition marker not found in index.html: ${marker}`);
