@@ -267,8 +267,19 @@
     return st.plan || { tier: 'free', mode: 'preview', updatedAt: null };
   }
 
+  function billingEnabled() {
+    return Boolean(
+      window.WhatIBilling &&
+      typeof window.WhatIBilling.isBillingEnabled === 'function' &&
+      window.WhatIBilling.isBillingEnabled()
+    );
+  }
+
   function getPlanDef(tierId) {
     const plans = (window.WhatIBilling && window.WhatIBilling.PLANS) || {};
+    if (!billingEnabled() && plans.v1_free) {
+      return plans.v1_free;
+    }
     const id = tierId || getPlan().tier || 'free';
     return plans[id] || plans.free || {
       id: 'free',
@@ -1372,7 +1383,10 @@
     const def = getPlanDef();
     const planCls = def.group === 'classroom' ? ' is-classroom' : def.group === 'family' ? ' is-pro' : '';
     const planIcon = def.group === 'classroom' ? '🏫' : def.group === 'family' ? '✨' : '🌱';
-    el.innerHTML = `<button type="button" class="profile-pill" onclick="navigate('#/profiles')" aria-label="切換使用者檔案"><span>${esc(ap.avatar)}</span><span class="p-name">${esc(ap.name)}</span></button><button type="button" class="plan-pill${planCls}" onclick="navigate('#/plans')" aria-label="查看進階方案">${planIcon} ${esc(def.shortName)}</button>`;
+    const planBtn = billingEnabled()
+      ? `<button type="button" class="plan-pill${planCls}" onclick="navigate('#/plans')" aria-label="查看進階方案">${planIcon} ${esc(def.shortName)}</button>`
+      : '';
+    el.innerHTML = `<button type="button" class="profile-pill" onclick="navigate('#/profiles')" aria-label="切換使用者檔案"><span>${esc(ap.avatar)}</span><span class="p-name">${esc(ap.name)}</span></button>${planBtn}`;
   }
 
   function renderBottomNav() {
@@ -1681,7 +1695,7 @@
           <div class="profile-avatar">${esc(ap.avatar)}</div>
           <div>
             <b style="font-size:18px">${esc(ap.name)}</b> <span class="tag">${esc(ap.grade)}</span>${ap.groupTag ? `<span class="tag">${esc(ap.groupTag)}</span>` : ''}
-            <div class="muted" style="font-size:13px">方案：${esc(def.name)}｜志願職業額度 ${wl.dreamJobs.length}／${def.maxDreamJobs}｜存檔 ${snapLimitTxt}</div>
+            <div class="muted" style="font-size:13px">${billingEnabled() ? `方案：${esc(def.name)}｜志願職業額度 ${wl.dreamJobs.length}／${def.maxDreamJobs}｜存檔 ${snapLimitTxt}` : `志願職業 ${wl.dreamJobs.length}／${def.maxDreamJobs}｜存檔 ${ap.snapshots.length} 份`}</div>
           </div>
         </div>
         <div class="toolbar" style="margin:0">
@@ -1771,14 +1785,14 @@
 
       <div class="quota-card">
         <div class="quota-head">
-          <div><b>目前方案：${esc(def.name)}</b>｜已建立 <b>${used}／${def.maxProfiles}</b> 位使用者</div>
+          <div>${billingEnabled() ? `<b>目前方案：${esc(def.name)}</b>｜` : ''}已建立 <b>${used}／${def.maxProfiles}</b> 位使用者</div>
           <div class="toolbar" style="margin:0">
             <button type="button" onclick="WhatIUI.openProfileFormModal(null)">＋ 新增使用者</button>
-            <button type="button" class="secondary" onclick="navigate('#/plans')">✨ 方案與升級</button>
+            ${billingEnabled() ? `<button type="button" class="secondary" onclick="navigate('#/plans')">✨ 方案與升級</button>` : ''}
           </div>
         </div>
         <div class="bar"><i style="width:${pct}%;background:${pct >= 100 ? '#d9a51b' : '#4b9148'}"></i></div>
-        ${used >= def.maxProfiles ? `<p class="muted" style="margin:8px 0 0">已達目前方案上限。升級「家庭成長版」可存 5 位孩子，「班級教師版」可存 40 位學生。</p>` : ''}
+        ${used >= def.maxProfiles ? `<p class="muted" style="margin:8px 0 0">${billingEnabled() ? '已達目前方案上限。升級「家庭成長版」可存 5 位孩子，「班級教師版」可存 40 位學生。' : '已達單一裝置 40 位使用者上限，可先匯出 JSON 備份後再清理舊檔案。'}</p>` : ''}
       </div>
 
       ${tags.length || isClassroom() ? `<div class="toolbar" style="justify-content:space-between">
@@ -1846,6 +1860,29 @@
 
   /* ── Page 3: Premium Plans Page (#/plans) ── */
   function renderPlansPage() {
+    if (!billingEnabled()) {
+      $('main').innerHTML = `<h1>關於《又來了！我的志願》v1.0</h1>
+        <p>目前發行的 <b>v1.0 為免費完整體驗版</b>，無須註冊、不含廣告或追蹤，也不包含任何付費結帳或訂閱扣款。</p>
+        <div class="info-box">
+          <h3>本版開放功能</h3>
+          <ul style="margin:6px 0 0;padding-left:20px;line-height:1.7">
+            <li>完整 132 種百工百業圖鑑、同義詞搜尋、8 項白話能力自評與 16 個未來 AI 工作方向</li>
+            <li>單台裝置最多可建立 <b>40 位</b>孩子或學生獨立檔案，並支援班級標籤篩選</li>
+            <li>專屬「我的志願表」可挑選 6 個夢想職業、不限份數成長快照</li>
+            <li>免費匯出無浮水印 PNG 志願探索卡、A4 可列印／PDF 報告、JSON 備份還原與班級 CSV 總表</li>
+          </ul>
+        </div>
+        <section class="card" style="margin-top:16px">
+          <h2 style="margin-top:0">隱私與兒少保護承諾</h2>
+          <p>所有探索紀錄僅保存在你的裝置本機，不會上傳至任何伺服器。所有離開 App 的外部網站與電子郵件連結，皆設有離站提醒與家長確認鎖（算術驗證）。</p>
+          <div class="toolbar" style="margin:10px 0 0">
+            <a class="btn-link" href="https://tom77777tw-dotcom.github.io/WhatI/privacy.html">隱私權政策</a>
+            <a class="btn-link" href="https://tom77777tw-dotcom.github.io/WhatI/terms.html">使用條款</a>
+            <a class="btn-link" href="https://tom77777tw-dotcom.github.io/WhatI/support.html">支援與聯絡</a>
+          </div>
+        </section>`;
+      return;
+    }
     const plans = window.WhatIBilling.PLANS;
     const cur = getPlan();
     const curDef = getPlanDef();
@@ -2047,6 +2084,8 @@
     startPurchase,
     doRestore,
     resetToFreePreview,
+    installAppOutboundParentalGate,
+    resolveOutboundUrl,
   };
 
   // Expose top-level renderers called by index.html router
@@ -2065,8 +2104,62 @@
     if (typeof applyRoute === 'function') applyRoute(location.hash);
   };
 
+  function resolveOutboundUrl(rawHref) {
+    const h = String(rawHref || '').trim();
+    if (!h) return '';
+    if (/^(privacy|terms|support)\.html$/i.test(h) || /^\.\/(privacy|terms|support)\.html$/i.test(h)) {
+      return 'https://tom77777tw-dotcom.github.io/WhatI/' + h.replace(/^\.\//, '');
+    }
+    if (/^(https?:|mailto:)/i.test(h)) return h;
+    return '';
+  }
+
+  function installAppOutboundParentalGate() {
+    if (typeof document === 'undefined' || !document.addEventListener) return;
+    document.addEventListener(
+      'click',
+      (e) => {
+        const target = e.target;
+        if (!target || typeof target.closest !== 'function') return;
+
+        // Intercept final confirmation button inside #leaveModal
+        const proceedBtn = target.closest('#leaveProceedBtn');
+        if (proceedBtn) {
+          const url = resolveOutboundUrl(proceedBtn.getAttribute('href'));
+          if (url) {
+            e.preventDefault();
+            e.stopImmediatePropagation();
+            const lm = $('leaveModal');
+            if (lm && lm.open) lm.close();
+            openParentalGate('開啟外部網站或郵件', () => {
+              if (window.WhatINative && typeof window.WhatINative.openExternal === 'function') {
+                window.WhatINative.openExternal(url);
+              }
+            });
+          }
+          return;
+        }
+
+        // Intercept all non-.ext-leave-link outbound anchors (e.g., OECD/ILO/WEF/mailto/legal)
+        const anchor = target.closest('a[href]');
+        if (!anchor || anchor.classList.contains('ext-leave-link')) return;
+        const url = resolveOutboundUrl(anchor.getAttribute('href'));
+        if (!url) return;
+        e.preventDefault();
+        e.stopImmediatePropagation();
+        openParentalGate('開啟外部網站或郵件', () => {
+          if (window.WhatINative && typeof window.WhatINative.openExternal === 'function') {
+            window.WhatINative.openExternal(url);
+          }
+        });
+      },
+      true
+    );
+  }
+
   // Auto-boot in browser environments where DOM & index.html inline script are already parsed
   if (typeof document !== 'undefined' && document.getElementById('main')) {
+    installAppOutboundParentalGate();
     window.WhatIAppBoot();
   }
 })();

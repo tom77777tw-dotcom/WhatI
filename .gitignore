@@ -5,9 +5,17 @@ mobile/android/app/build/
 mobile/android/build/
 mobile/android/.gradle/
 mobile/android/local.properties
+mobile/android/keystore.properties
 mobile/ios/App/App/public/
 mobile/ios/App/Pods/
 mobile/ios/App/build/
+mobile/store-assets/ios/
+mobile/store-assets/google-play/
 *.apk
 *.aab
+*.jks
+*.keystore
+*.p12
+*.mobileprovision
+*.zip
 .DS_Store

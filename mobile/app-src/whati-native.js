@@ -243,7 +243,27 @@
   }
 
   /* ── Billing Catalog & Store Adapter ── */
+  // Set to true in v1.1+ after installing @capgo/native-purchases and activating store SKUs.
+  const BILLING_ENABLED = false;
+
   const PLANS = {
+    v1_free: {
+      id: 'v1_free',
+      group: 'classroom',
+      sku: null,
+      name: 'v1.0 免費完整體驗版',
+      shortName: '免費體驗版',
+      priceLabel: 'NT$ 0',
+      periodLabel: 'v1.0 免費開放',
+      badge: 'v1.0 體驗版',
+      maxProfiles: 40,
+      maxDreamJobs: 6,
+      maxSnapshots: Infinity,
+      canExportClean: true,
+      canExportReport: true,
+      canBackupJson: true,
+      canExportClassCsv: true,
+    },
     free: {
       id: 'free',
       group: 'free',
@@ -397,6 +417,7 @@
 
   window.WhatIBilling = {
     PLANS,
+    isBillingEnabled: () => BILLING_ENABLED,
     getMode,
     purchase,
     restore,
