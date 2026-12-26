@@ -81,8 +81,13 @@ if (fs.existsSync(illSrc)) {
 
 const assetsSrc = path.join(rootDir, 'assets');
 const assetsDst = path.join(wwwDir, 'assets');
+const jobsSrc = path.join(assetsSrc, 'jobs');
+const includeJobIllustrations = appIndexHtml.includes('./assets/jobs/');
 if (fs.existsSync(assetsSrc)) {
-  fs.cpSync(assetsSrc, assetsDst, { recursive: true });
+  fs.cpSync(assetsSrc, assetsDst, {
+    recursive: true,
+    filter: (src) => includeJobIllustrations || (src !== jobsSrc && !src.startsWith(jobsSrc + path.sep)),
+  });
 }
 
 console.log(`Assembled App edition: index.html + ${SHARED_FILES.length} shared + ${APP_ONLY_FILES.length} app-only + illustrations/ + assets/ -> ${wwwDir}`);
